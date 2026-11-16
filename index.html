@@ -834,7 +834,7 @@ function joinBookList(){
 chipRow("a4",A4,app,"a4",false,function(){syncPressed("a4",app.a4); $("a4other").hidden=app.a4!=="other"});
 chipRow("a5",A5,app,"a5",false,function(){syncPressed("a5",app.a5)});
 var MIN={a1:15,a2:15,a3:15};
-function words(t){return (t.trim().match(/[A-Za-zÀ-ɏ'’-]+/g)||[])}
+function words(t){var x=t.trim(); return x ? x.split(/\s+/) : []}
 function counter(id){
   var n=words($(id).value).length, m=MIN[id];
   $(id+"c").textContent=n+" of "+m+" words"; $(id+"c").className="count"+(n>=m?" ok":"");
@@ -842,23 +842,13 @@ function counter(id){
 ["a1","a2","a3"].forEach(function(id){$(id).addEventListener("input",function(){counter(id)}); counter(id)});
 
 function lowEffort(t,min){
-  var w=words(t), lw=w.map(function(x){return x.toLowerCase()});
-  if(w.length<min) return "is below "+min+" words";
-  var distinct={}; lw.forEach(function(x){distinct[x]=1});
-  if(Object.keys(distinct).length<Math.min(8,Math.ceil(min/2))) return "repeats the same few words";
-  if(/(.)\1{4,}/.test(t)) return "has repeated letters";
-  var noVowel=lw.filter(function(x){return x.length>3&&!/[aeiouy]/.test(x)}).length;
-  if(noVowel>w.length*0.25) return "does not read as real words";
-  var junk=/^(nil|na|n\/a|none|nothing|no|idk|dont know|don't know|not sure|test|asdf)\b/i;
-  if(junk.test(t.trim())) return "needs a real answer";
-  return "";
+  return words(t).length<min ? "is below "+min+" words" : "";
 }
 $("appForm").addEventListener("submit",function(e){
   e.preventDefault();
   var probs=[], labels={a1:"Your loop",a2:"What you have tried",a3:"Six months from now"};
   ["a1","a2","a3"].forEach(function(id){var p=lowEffort($(id).value,MIN[id]); if(p) probs.push(labels[id]+" "+p)});
   var v=[$("a1").value.trim().toLowerCase(),$("a2").value.trim().toLowerCase(),$("a3").value.trim().toLowerCase()];
-  if(v[0]&&(v[0]===v[1]||v[0]===v[2]||(v[1]&&v[1]===v[2]))) probs.push("Two answers are the same");
   if(!app.a4) probs.push("Choose which best describes you");
   else if(app.a4==="other"&&!$("a4other").value.trim()) probs.push("Describe your role");
   if(!app.a5) probs.push("Choose when you want to start");
