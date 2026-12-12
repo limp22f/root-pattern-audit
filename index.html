@@ -331,8 +331,8 @@ textarea{min-height:110px;resize:vertical}
       <h2>What would you like next?</h2>
       <div class="choices" id="choices">
         <button class="choice" data-k="call" aria-pressed="false"><b>Book a free Discovery Call</b><span>30-minute Discovery Call to go through your report and map your next step.</span></button>
-        <button class="choice" data-k="book" aria-pressed="false"><b>Join the VIP waiting list</b><span>Be notified when the book, The Invisible Loop, is launched.</span></button>
-        <button class="choice" data-k="both" aria-pressed="false"><b>Both</b><span>Book the call and join the VIP waiting list.</span></button>
+        <button class="choice" data-k="book" aria-pressed="false"><b>Get the book</b><span>The Invisible Loop is out now, in eBook and paperback.</span></button>
+        <button class="choice" data-k="both" aria-pressed="false"><b>Both</b><span>Book the call and get the book.</span></button>
       </div>
       <div class="thanks" id="bookConfirm" role="status" hidden></div>
 
@@ -366,7 +366,7 @@ textarea{min-height:110px;resize:vertical}
       </div>
       <div class="thanks" id="exploreMsg" role="status" hidden></div>
 
-      <p class="small">The loops and the moves in this report come from Pei Fang's upcoming book, <em>The Invisible Loop</em>.</p>
+      <p class="small">The loops and the moves in this report come from Pei Fang's book, <em>The Invisible Loop</em>, <a href="https://limpeifang.com/#book" target="_blank" rel="noopener" style="color:var(--accent)">out now</a>.</p>
       <div class="thanks" style="text-align:center">
         <h3>Thank you for taking The Invisible Loop Diagnostic</h3>
         <p>Having trouble finding a time, or a technical issue? Reach out directly at <a href="mailto:pf@limpeifang.com">pf@limpeifang.com</a>.</p>
@@ -825,7 +825,7 @@ Array.prototype.forEach.call($("choices").children,function(b){
 });
 function joinBookList(){
   $("bookConfirm").hidden=false;
-  $("bookConfirm").innerHTML="<h3>Thank you, "+esc(lead.name)+"</h3><p>You are on the VIP waiting list. You will hear from Pei Fang when <em>The Invisible Loop</em> is launched. Your report is in your inbox.</p>";
+  $("bookConfirm").innerHTML="<h3>Thank you, "+esc(lead.name)+"</h3><p><em>The Invisible Loop</em> is out now, in eBook and paperback. It takes you deeper into the loop your report found, and how to break it. Your report is in your inbox.</p><a class=\"btn btn-primary\" href=\"https://limpeifang.com/#book\" target=\"_blank\" rel=\"noopener\" style=\"align-self:flex-start;margin-top:12px\">Get the book</a>";
   if(nextChoice==="book") $("bookConfirm").scrollIntoView({behavior:"smooth",block:"center"});
   if(bookListed) return; bookListed=true;
   post({type:"next",id:runId,email:lead.email,name:lead.name,bookList:true,nextStep:nextChoice});
@@ -859,7 +859,7 @@ $("appForm").addEventListener("submit",function(e){
     a4: app.a4==="other" ? $("a4other").value.trim() : find(A4,app.a4)[1], a5: find(A5,app.a5)[1]};
   if(app.a5==="explore"){
     $("appForm").hidden=true; $("exploreMsg").hidden=false;
-    $("exploreMsg").innerHTML="<h3>Thank you, "+esc(lead.name)+"</h3><p>It looks like you are in exploration mode right now. Since you are not quite ready for a dedicated advisory engagement, the best place to start is my upcoming book, <em>The Invisible Loop</em>, which maps out the exact framework for breaking this pattern on your own.</p><p>You are on the VIP waiting list, so you will hear from me when it launches. Your report is in your inbox.</p>"; $("exploreMsg").scrollIntoView({behavior:"smooth",block:"center"});
+    $("exploreMsg").innerHTML="<h3>Thank you, "+esc(lead.name)+"</h3><p>It looks like you are in exploration mode right now. Since you are not quite ready for a dedicated advisory engagement, the best place to start is my book, <em>The Invisible Loop</em>, which maps out the exact framework for breaking this pattern on your own. It is out now, in eBook and paperback. Your report is in your inbox.</p><a class=\"btn btn-primary\" href=\"https://limpeifang.com/#book\" target=\"_blank\" rel=\"noopener\" style=\"align-self:flex-start;margin-top:12px\">Get the book</a>"; $("exploreMsg").scrollIntoView({behavior:"smooth",block:"center"});
     if(!bookListed){bookListed=true}
     post({type:"next",id:runId,email:lead.email,name:lead.name,bookList:true,nextStep:"exploring",application:a,applicationStatus:"Exploring, call not offered",report:payload(R)});
     return;
